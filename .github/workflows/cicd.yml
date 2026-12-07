@@ -25,7 +25,7 @@ jobs:
       - name: Validate configuration
         run: terraform validate -no-color
 
-      - name: Build Lambda package
+      - name: Build Lambda package (test)
         run: cd lambda && zip ../lambda.zip lambda_function.py
 
       - name: Start floci
