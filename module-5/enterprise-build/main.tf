@@ -354,9 +354,9 @@ resource "libvirt_domain" "windows" {
   }
 
   os = {
-    type            = "hvm"
-    type_arch       = "x86_64"
-    type_machine    = "q35"
+    type         = "hvm"
+    type_arch    = "x86_64"
+    type_machine = "q35"
     # Firmware attaches only when the OS profile is UEFI (win11)
     firmware        = each.value.uefi ? "efi" : null
     loader          = each.value.uefi ? each.value.loader : null
@@ -403,8 +403,8 @@ resource "libvirt_domain" "windows" {
         }
       }
     }]
-    serials    = [{ type = "pty" }]
-    consoles   = [{
+    serials = [{ type = "pty" }]
+    consoles = [{
       type   = "pty"
       target = { type = "serial", port = 0 }
     }]
@@ -474,7 +474,7 @@ resource "libvirt_domain" "ubuntu" {
     graphics = [{
       vnc = { auto_port = true }
     }]
-    serials  = [{ type = "pty" }]
+    serials = [{ type = "pty" }]
     consoles = [{
       type   = "pty"
       target = { type = "serial", port = 0 }

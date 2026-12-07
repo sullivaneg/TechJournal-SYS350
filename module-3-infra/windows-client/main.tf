@@ -3,7 +3,7 @@
 terraform {
   required_providers {
     libvirt = {
-      source = "dmacvicar/libvirt"
+      source  = "dmacvicar/libvirt"
       version = ">= 0.9.0"
     }
   }
@@ -16,7 +16,7 @@ provider "libvirt" {
 # Copy the image into the storage pool, remove when destroyed
 resource "terraform_data" "disk" {
   input = {
-    name = "${var.student_name}-${var.vm_name}"
+    name  = "${var.student_name}-${var.vm_name}"
     image = var.image_path
   }
 
@@ -25,27 +25,27 @@ resource "terraform_data" "disk" {
   }
 
   provisioner "local-exec" {
-    when = destroy
+    when    = destroy
     command = "sudo rm -f /var/lib/libvirt/images/${self.input.name}.qcow2"
   }
 }
 
 # Create the VM
 resource "libvirt_domain" "windows_server" {
-  name = "${var.student_name}-${var.vm_name}"
-  type = "kvm"
-  memory = var.ram_size
+  name        = "${var.student_name}-${var.vm_name}"
+  type        = "kvm"
+  memory      = var.ram_size
   memory_unit = "KiB"
-  vcpu = var.cpu_cores
-  autostart = true
+  vcpu        = var.cpu_cores
+  autostart   = true
 
   cpu = {
     mode = "host-passthrough"
   }
 
   os = {
-    type = "hvm"
-    type_arch = "x86_64"
+    type         = "hvm"
+    type_arch    = "x86_64"
     type_machine = "q35"
     boot_devices = [{ dev = "hd" }]
   }
@@ -90,13 +90,13 @@ resource "libvirt_domain" "windows_server" {
       {
         spice = {
           auto_port = true
-          listen = "0.0.0.0"
+          listen    = "0.0.0.0"
         }
       }
     ]
   }
-  
+
   depends_on = [
-  terraform_data.disk
-]
+    terraform_data.disk
+  ]
 }

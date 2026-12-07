@@ -111,7 +111,7 @@ resource "aws_lambda_function" "api" {
 }
 
 # Look up the latest Amazon Linux 2023 AMI
-data "aws_ami" amazon_linux {
+data "aws_ami" "amazon_linux" {
   most_recent = true
   owners      = ["amazon"]
 
@@ -146,7 +146,7 @@ resource "aws_instance" "web" {
   ami                    = data.aws_ami.amazon_linux.id
   instance_type          = "t3.micro"
   vpc_security_group_ids = [aws_security_group.web.id]
-  key_name = aws_key_pair.lab.key_name
+  key_name               = aws_key_pair.lab.key_name
 
   tags = {
     Name = "test-web"

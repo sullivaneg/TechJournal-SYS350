@@ -10,5 +10,5 @@ output "web_urls" {
 
 output "container_names" {
   description = "Names of all web containers"
-  value = docker_container.web[*].name
+  value       = docker_container.web[*].name
 }

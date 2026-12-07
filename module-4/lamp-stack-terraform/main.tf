@@ -62,7 +62,7 @@ resource "docker_container" "db" {
 resource "docker_image" "web" {
   name = "${var.student_name}-lamp-web:latest"
   build {
-    context = abspath("${path.module}/php")
+    context    = abspath("${path.module}/php")
     dockerfile = "Dockerfile"
   }
 }
@@ -81,7 +81,7 @@ resource "docker_container" "web" {
   }
 
   volumes {
-    host_path = abspath("${path.module}/php/src")
+    host_path      = abspath("${path.module}/php/src")
     container_path = "/var/www/html"
   }
 
